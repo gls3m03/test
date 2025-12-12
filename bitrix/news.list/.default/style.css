@@ -1,0 +1,40 @@
+.ballon__more .ballon__button {
+    width: auto;
+    cursor: pointer;
+}
+.ballon__top {
+    align-items: unset !important;    
+}
+.ballon__more {
+    margin-top: auto;
+}
+ymaps[class*="balloon "] {
+  min-height: auto !important;
+}
+ymaps[class*="balloon__content"] > ymaps {
+  height: 100% !important;
+}
+.ballon__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;  
+}
+.ballon__buttons .ballon__button {
+  flex: 1;
+  white-space: nowrap;
+}
+.filter_custom_check .checked ~ .checkbox-name {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  font-weight: 500;
+}
+@media screen and (max-width: 390px) {
+  .ballon__right {
+    padding-top: 20px;
+  }
+  .ballon__buttons .ballon__button {
+    font-size: 11px;
+  }
+}
