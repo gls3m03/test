@@ -11,7 +11,6 @@
 /** @var string $componentPath */
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
-$APPLICATION->SetTitle($arResult['TYPE'] . ' ' . $arResult['NAME']);
 ?>
 
 <script src="<?=SITE_TEMPLATE_PATH?>/scripts/panel.js"></script>
@@ -26,9 +25,15 @@ $APPLICATION->SetTitle($arResult['TYPE'] . ' ' . $arResult['NAME']);
 <?$this->EndViewTarget();?>
 
 <?
-$id = $arResult['section']['ID'];
-$name = $arResult['section']['NAME'];
-$jsonUrl = '/chart/office/'.$id.'.json';
+if(file_exists($_SERVER['DOCUMENT_ROOT'].'/chart/office/'.$arResult['ID'].'.json')) {
+    $id = $arResult['ID'];
+    $name = $arResult['NAME'];
+    $jsonUrl = '/chart/office/' . $arResult['ID'] . '.json';
+} else {
+    $id = $arResult['section']['ID'];
+    $name = $arResult['section']['NAME'];
+    $jsonUrl = '/chart/office/' . $id . '.json';
+}
 ?>
 
 <div class="news-type ofice-type">
@@ -101,9 +106,9 @@ $jsonUrl = '/chart/office/'.$id.'.json';
             </div>
         </div>
 
-        <!-- <?if (file_exists($_SERVER["DOCUMENT_ROOT"] . "/local/templates/softmajor_new/include_areas/diagram-widget/diagram-widget.php")){?> -->
+        <?if (file_exists($_SERVER["DOCUMENT_ROOT"] . "/local/templates/softmajor_new/include_areas/diagram-widget/diagram-widget.php")){?>
             <div class="office-page__widget">
-                <!-- <?include_once($_SERVER["DOCUMENT_ROOT"] . "/local/templates/softmajor_new/include_areas/diagram-widget/diagram-widget.php");?> -->
+                <?include_once($_SERVER["DOCUMENT_ROOT"] . "/local/templates/softmajor_new/include_areas/diagram-widget/diagram-widget.php");?>
             </div>
         <?}?>
     </div>

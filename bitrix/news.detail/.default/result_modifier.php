@@ -87,6 +87,7 @@ if($arResult['PROPERTIES']['PZ_PAGE_LINK']['VALUE']) {
 $rsElements = CIBlockElement::GetList([], ['IBLOCK_ID' => $arResult['IBLOCK_ID'], 'ACTIVE' => 'Y', 'SECTION_ID' => $arResult["SECTION"]["PATH"][0]["ID"]]);
 while($el = $rsElements->GetNextElement()) {
     $arItem = $el->GetFields();
+
     $arItem['PROPERTIES'] = $el->GetProperties();
     if(!empty($arItem['PROPERTIES']['PZ_PAGE_LINK']['VALUE'])) {
         \Bitrix\Main\Loader::includeModule("highloadblock");
@@ -140,7 +141,7 @@ if ($arResult['ITEMS']) {
 
     unset($arItem);
     foreach ($arResult['ITEMS'] as $key => $arItem) {
-	if($arResult['ID'] == $arItem['ID']) {
+        if($arResult['ID'] == $arItem['ID']) {
             $arResult['ITEMS'][$key]['DETAIL_PAGE_URL'] = '';
         }
         if (!$arResult['ITEMS_CENTER_COORDS'] && $arItem['PROPERTIES']['COORDS']['VALUE']) {
@@ -149,10 +150,13 @@ if ($arResult['ITEMS']) {
     }
 }
 
-$arResult['TYPE'] = 'Клиентский офис';
 $officeType = $arResult['PROPERTIES']['OBJECT_TYPE']['VALUE_XML_ID'];
 if ($officeType == 'infomat') {
     $arResult['TYPE'] = 'Инфомат';
 } elseif ($officeType == 'digital_office' || $officeType == 'digital_infomat') {
     $arResult['TYPE'] = 'Цифровой офис';
+}
+
+if(empty($arResult['TYPE'])){
+    $arResult['TYPE'] = 'Клиентский офис';
 }
